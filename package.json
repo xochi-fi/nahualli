@@ -1,0 +1,67 @@
+{
+  "name": "nahualli",
+  "version": "0.1.0",
+  "description": "Vanity stealth key grinder for ERC-5564 stealth addresses",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.mts",
+      "import": "./dist/worker.mjs",
+      "default": "./dist/worker.mjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist/**",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "keywords": [
+    "stealth-address",
+    "erc-5564",
+    "ethereum",
+    "privacy",
+    "vanity",
+    "secp256k1"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xochi-fi/nahualli.git"
+  },
+  "homepage": "https://github.com/xochi-fi/nahualli#readme",
+  "bugs": "https://github.com/xochi-fi/nahualli/issues",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@noble/curves": ">=1.4.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.10",
+    "@noble/curves": "^1.9.1",
+    "@noble/hashes": "^1.8.0",
+    "tsdown": "^0.21.7",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.2"
+  },
+  "license": "MIT"
+}
